@@ -2,6 +2,11 @@
 """Spellhjong - Single-Language USA & UK English Word-Spelling Mahjong Solitaire.
 
 Modification log:
+2026 Dec 28 (v5.8.25):
+- Added multilang_bank.json (120,000 words across FR, ES, DE, IT, PT, RU, TL,
+  KO, JA, and ZH from public Hunspell, GNU Aspell, JMdict, and CC-CEDICT packs),
+  expanding Spellhjong to ~154,000+ words across all 12 languages.
+
 2026 Dec 28 (v5.8.24):
 - Renamed application, files, desktop launcher, icon, and project directory
   from Spelljhong to Spellhjong.

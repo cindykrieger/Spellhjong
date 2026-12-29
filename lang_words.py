@@ -3067,6 +3067,23 @@ LANG_WORD_POS = {('DE', 'Algebra'): 'n.',
  ('ZH', '风雨'): 'phr.',
  ('ZH', '高山'): 'phr.'}
 
+_MULTILANG_BANK_CACHE = None
+
+def _load_multilang_bank():
+    global _MULTILANG_BANK_CACHE
+    if _MULTILANG_BANK_CACHE is not None:
+        return _MULTILANG_BANK_CACHE
+    import json, os
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "multilang_bank.json")
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            data = json.load(fh)
+        _MULTILANG_BANK_CACHE = data if isinstance(data, dict) else {}
+    except Exception:
+        _MULTILANG_BANK_CACHE = {}
+    return _MULTILANG_BANK_CACHE
+
+
 def get_language_pool(lang_code, max_grade=12, subject="general"):
     """Return word_bank-compatible dict entries for a non-English language."""
     rows = LANGUAGE_WORDS.get(lang_code, [])
@@ -3120,6 +3137,28 @@ def get_language_pool(lang_code, max_grade=12, subject="general"):
                     "antonym": None,
                     "pos": LANG_WORD_POS.get((lang_code, word), "n."),
                 })
+    if subject == "general":
+        import random
+        extra = _load_multilang_bank().get(lang_code, [])
+        if extra:
+            elig = [row for row in extra if row[1] <= max_grade]
+            if len(elig) > 120:
+                elig = random.sample(elig, 120)
+            def_root = _LANG_DEFAULT_ROOT.get(lang_code, "other")
+            for w, mg in elig:
+                key = w.lower()
+                if key not in seen:
+                    seen.add(key)
+                    out.append({
+                        "en": w,
+                        "fr": w,
+                        "root": def_root,
+                        "min_grade": mg,
+                        "subject": "general",
+                        "fr_tag": "inv",
+                        "antonym": None,
+                        "pos": "",
+                    })
     return out
 
 

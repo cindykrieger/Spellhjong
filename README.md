@@ -64,7 +64,7 @@ Board layouts inspired by the GNOME Mahjongg developers.
 | **Expert II** | 30 | 7 layers | Hidden | Uniform font; 60-minute countdown timer (`-5:00` per manual hint); max 10 hints |
 
 ## Running the Web Browser Edition
-Host `index.html`, `wordnet_en_bank.json`, and `spellhjong_icon.png` together (for example via GitHub Pages or any static web server):
+Host `index.html`, `wordnet_en_bank.json`, `multilang_bank.json`, and `spellhjong_icon.png` together (for example via GitHub Pages or any static web server):
 
 ```bash
 python3 -m http.server 8765 --bind 127.0.0.1
@@ -81,6 +81,8 @@ python3 ./spellhjong.py
 ```
 
 ## Modification Log
+
+- **2026 Dec 28 (`v5.8.25` desktop / `v5.8.28-web` browser):** Added `multilang_bank.json` (120,000 entries: 12,000 words each for French, Spanish, German, Italian, Portuguese, Russian, Filipino/Tagalog, Korean, Japanese, and Simplified Chinese from public Hunspell, GNU Aspell, JMdict, and CC-CEDICT dictionaries), expanding Spellhjong to ~154,000+ words across all 12 languages.
 
 - **2026 Dec 28 (`v5.8.24` desktop / `v5.8.27-web` browser):** Renamed application, files, desktop launcher, icon, and project directory from `Spelljhong` to `Spellhjong`.
 
