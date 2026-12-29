@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Spellhjong
+Comment=USA & UK English Word-Spelling Mahjong Solitaire
+Exec=/home/cindykrieger/Downloads/CindersGrok/spellhjong/spellhjong.py
+Icon=/home/cindykrieger/Downloads/CindersGrok/spellhjong/spellhjong_icon.png
+Terminal=false
+Categories=Game;BoardGame;Education;
